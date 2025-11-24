@@ -3,8 +3,6 @@
 import React from "react";
 import { useCart } from "@/contexts/CartContext";
 import DynamicIcons from "./icon";
-import Button from "./button";
-import Image from "next/image";
 
 const StickyCart: React.FC = () => {
   const { cart, updateQuantity, removeFromCart, clearCart } = useCart();
@@ -14,20 +12,21 @@ const StickyCart: React.FC = () => {
   }
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 bg-[#241b20] border-t-2 border-[#c23e78] shadow-2xl">
+    <div className="fixed bottom-0  z-50 bg-[#c23e78]  shadow-2xl rounded-lg  w-[500px] ">
       <div className="max-w-7xl mx-auto px-4 py-3">
         <div className="flex items-center justify-between gap-4">
           {/* Cart Summary */}
-          <div className="flex items-center gap-4 flex-1 overflow-x-auto">
+          <div className="flex items-center gap-4 flex-1 overflow-hidden">
             <div className="flex items-center gap-2 text-white">
-              <DynamicIcons name="shopping-cart" size={24} color="#c23e78" />
-              <span className="font-bold text-lg">
-                {cart.totalItems} {cart.totalItems === 1 ? "آیتم" : "آیتم"}
+              <DynamicIcons name="shopping-cart" color="#c23e78" />
+              <span className="font-bold text-lg bg-[#241b20] size-6 flex items-center justify-center rounded-full ">
+                {cart.totalItems} 
               </span>
+              <span>مشاهده سبد خرید</span>
             </div>
 
             {/* Cart Items Preview */}
-            <div className="flex items-center gap-2 overflow-x-auto flex-1">
+            {/* <div className="flex items-center gap-2 overflow-x-auto flex-1">
               {cart.items.slice(0, 5).map((item) => (
                 <div
                   key={item.product.id}
@@ -51,7 +50,6 @@ const StickyCart: React.FC = () => {
                   </div>
                   <div className="flex items-center gap-1">
                     <Button
-                      
                       size="sm"
                       variant="ghost"
                       onClick={() =>
@@ -62,7 +60,6 @@ const StickyCart: React.FC = () => {
                       <DynamicIcons name="minus" size={14} color="#fff" />
                     </Button>
                     <Button
-                      
                       size="sm"
                       variant="ghost"
                       onClick={() =>
@@ -73,7 +70,6 @@ const StickyCart: React.FC = () => {
                       <DynamicIcons name="plus" size={14} color="#fff" />
                     </Button>
                     <Button
-                      
                       size="sm"
                       variant="danger"
                       onClick={() => removeFromCart(item.product.id)}
@@ -89,29 +85,16 @@ const StickyCart: React.FC = () => {
                   +{cart.items.length - 5} بیشتر
                 </div>
               )}
-            </div>
+            </div> */}
           </div>
 
           {/* Total Price and Actions */}
-          <div className="flex items-center gap-3 flex-shrink-0">
+          <div className="flex items-center gap-3 ">
             <div className="text-right">
-              <p className="text-gray-400 text-xs">مجموع:</p>
               <p className="text-white font-bold text-lg">
                 {cart.totalPrice} تومان
               </p>
             </div>
-            <Button
-              variant="primary"
-              onClick={clearCart}
-              className="flex items-center gap-2"
-            >
-              <DynamicIcons name="trash-2" size={18} />
-              پاک کردن
-            </Button>
-            <Button variant="primary" className="flex items-center gap-2">
-              <DynamicIcons name="shopping-bag" size={18} />
-              تسویه حساب
-            </Button>
           </div>
         </div>
       </div>

@@ -23,7 +23,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         item.product.price * (1 - item.product.discountPercentage / 100);
       return sum + discountedPrice * item.quantity;
     }, 0);
-    return { totalItems, totalPrice };
+    return { totalItems, totalPrice: Math.round(totalPrice) };
   }, []);
 
   const addToCart = useCallback((product: Product) => {

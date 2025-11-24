@@ -3,9 +3,9 @@
 import React, { useState } from "react";
 import { Product } from "@/types/products/api";
 import Image from "next/image";
-import DynamicIcons from "./icon";
 import Button from "./button";
 import { useCart } from "@/contexts/CartContext";
+import { Minus, Plus } from "lucide-react";
 
 interface ProductCardProps {
   product: Product;
@@ -44,125 +44,115 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
     }
   };
 
-  return (
-    <div className="bg-[#2d2529] grid grid-cols-3 max-w-[468px] h-[210px] rounded-2xl relative shadow-xl p-3 hover:shadow-2xl transition-shadow">
-      {/* Image Section */}
-      <div className="col-span-1 flex flex-col items-center justify-start p-1">
-        <div className="relative w-full  rounded-lg overflow-hidden">
-          {hasMultipleImages ? (
-            <>
-              <Image
-                src={currentImage}
-                alt={product.title}
-                width={110}
-                height={110}
-                className="object-cover"
-                priority
-              />
-              {/* Image Navigation */}
-              <div className="absolute inset-0 flex items-center justify-between opacity-0 hover:opacity-100 transition-opacity bg-black/20">
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  onClick={handlePrevImage}
-                  className="bg-black/50! text-white! hover:bg-black/70! m-1!"
-                >
-                  <DynamicIcons name="chevron-right" size={16} />
-                </Button>
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  onClick={handleNextImage}
-                  className="bg-black/50! text-white! hover:bg-black/70! m-1!"
-                >
-                  <DynamicIcons name="chevron-left" size={16} />
-                </Button>
-              </div>
-              {/* Image Indicators */}
-              <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 flex gap-1">
-                {product.images.map((_, index) => (
-                  <button
-                    key={index}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setCurrentImageIndex(index);
-                    }}
-                    className={`w-1.5 h-1.5 rounded-full transition-all ${
-                      index === currentImageIndex
-                        ? "bg-[#c23e78] w-4"
-                        : "bg-white/50"
-                    }`}
-                  />
-                ))}
-              </div>
-            </>
-          ) : (
-            <Image
-              src={product.thumbnail}
-              alt={product.title}
-              width={110}
-              height={110}
-              className="object-cover"
-            />
-          )}
+  if (hasMultipleImages) {
+    return (
+      <div
+        className="relative w-full max-w-[478px] rounded-2xl bg-[#241b20] shadow-xl border overflow-hidden p-3 flex flex-col h-[406px] justify-end"
+        style={{
+          backgroundImage: `url(${currentImage})`,
+          backgroundSize: "contain",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+        }}
+      >
+        <div
+          className="absolute inset-0 text-white -z-10
+     bg-[linear-gradient(to_top,rgba(0,0,0,0.40),rgba(0,0,0,0))]
+"
+        ></div>
+        {/* Badge */}
+        <div className="absolute top-5 right-0 backdrop-blur-md bg-white/10 border border-white   text-white rounded-l-lg border-r-0 text-xs font-bold whitespace-nowrap p-3">
+          پیشنهاد مجموعه
         </div>
 
-        {/* Add to Cart Button */}
-        <div className="grid grid-cols-3 items-center justify-end w-full -mt-3 z-10 rounded-2xl">
-          {isInCart ? (
-            <div className="flex items-center gap-2 bg-[#c23e78] w-full rounded-2xl">
+        {/* Image Slider (Static Mock) */}
+        {/* <div className="relative w-full h-60 rounded-xl overflow-hidden">
+          <Image
+            src={currentImage}
+            alt="product image"
+            fill
+            className="object-contain w-full "
+          />
+        </div> */}
+
+        {/* Titles */}
+        <div className="mt-4">
+          <p className="text-white font-bold text-lg">{product.title}</p>
+        </div>
+
+        {/* Description */}
+        <div className="text-gray-300 text-sm mt-3 space-y-1">
+          <p className="truncate"> {product.description}</p>
+        </div>
+
+        {/* Footer */}
+        <div className="mt-4 flex items-center justify-between pt-3">
+          {/* Add Button */}
+          <div className="grid grid-cols-3 items-center  rounded-2x gap-3">
+            {isInCart && (
               <Button
-                onClick={() =>
-                  updateQuantity(product.id, cartItem!.quantity - 1)
-                }
-              >
-                <DynamicIcons name="minus" color="white"/>
-              </Button>
-              <span className="text-white font-bold text-sm min-w-5 text-center">
-                {cartItem?.quantity || 0}
-              </span>
-              <Button
-                className="text-white"
+                size="sm"
+                className="rounded-xl text-white"
                 variant="primary"
-                onClick={() =>
-                  updateQuantity(product.id, cartItem!.quantity + 1)
-                }
+                onClick={() => updateQuantity(product.id, -1)}
               >
-                <DynamicIcons name="plus" />
+                <Minus />
               </Button>
-            </div>
-          ) : (
+            )}
             <Button
-              className="rounded-xl text-white "
+              size="sm"
+              className={`rounded-xl text-white`}
               variant="primary"
               onClick={() => addToCart(product)}
             >
-              <DynamicIcons name="plus" />
+              <Plus />
+            </Button>
+          </div>
+
+          {/* Price */}
+          <div className="text-white text-lg font-bold flex gap-1 items-center">
+            <span>{product.price}</span>
+            <span className="text-gray-300 text-sm">تومان</span>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="bg-[#2d2529] grid grid-cols-3 max-w-[468px] h-[210px] rounded-2xl relative shadow-xl p-3   ">
+      {/* Image Section */}
+      <div className="col-span-1 flex flex-col items-center justify-start p-1">
+        <div className="relative w-full  rounded-lg overflow-hidden">
+          <Image
+            src={product.thumbnail}
+            alt={product.title}
+            width={110}
+            height={110}
+            className="object-cover"
+          />
+        </div>
+
+        {/* Add to Cart Button */}
+        <div className="grid grid-cols-3 items-center justify-end w-full -mt-3 z-10 rounded-2x gap-3">
+          {isInCart && (
+            <Button
+              size="sm"
+              className="rounded-xl text-white "
+              variant="primary"
+              onClick={() => updateQuantity(product.id, -1)}
+            >
+              <Minus />
             </Button>
           )}
-
-          {/* <div
-            className={`${
-              isInCart ? "col-span-3" : "col-span-1"
-            } transition-all duration-200 bg-[#c23e78] rounded-2xl flex items-center`}
+          <Button
+            size="sm"
+            className={`rounded-xl text-white`}
+            variant="primary"
+            onClick={() => addToCart(product)}
           >
-            <button
-              // onClick={() => updateQuantity(product.id, cartItem!.quantity - 1)}
-            >
-              <DynamicIcons name="minus" color="white" />
-            </button>
-
-            <span className="text-white font-bold text-sm min-w-5 text-center">
-              {cartItem?.quantity || 0}
-            </span>
-
-            <button
-              className={`flex w-10 h-10 rounded-xl bg-[#c23e78] items-center justify-center text-white transition-all duration-200 `}
-              onClick={() => addToCart(product)}
-            >
-              <DynamicIcons name="plus" className="text-white" />
-            </button>
-          </div> */}
+            <Plus />
+          </Button>
         </div>
       </div>
       {/* Card header */}

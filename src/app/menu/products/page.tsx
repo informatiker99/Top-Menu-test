@@ -8,7 +8,7 @@ const ProductsPage = async () => {
   const initialData = await getProducts();
 
   return (
-    <div className="min-h-screen w-full ">
+    <div className="min-h-screen flex w-full justify-center p-3">
       <ProductsClient initialData={initialData} />
     </div>
   );
