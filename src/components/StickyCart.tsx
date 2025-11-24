@@ -5,7 +5,7 @@ import { useCart } from "@/contexts/CartContext";
 import DynamicIcons from "./icon";
 
 const StickyCart: React.FC = () => {
-  const { cart, updateQuantity, removeFromCart, clearCart } = useCart();
+  const { cart } = useCart();
 
   if (cart.totalItems === 0) {
     return null;
@@ -20,7 +20,7 @@ const StickyCart: React.FC = () => {
             <div className="flex items-center gap-2 text-white">
               <DynamicIcons name="shopping-cart" color="#c23e78" />
               <span className="font-bold text-lg bg-[#241b20] size-6 flex items-center justify-center rounded-full ">
-                {cart.totalItems} 
+                {cart.totalItems}
               </span>
               <span>مشاهده سبد خرید</span>
             </div>

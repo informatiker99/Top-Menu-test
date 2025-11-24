@@ -13,7 +13,7 @@ interface ProductCardProps {
 
 const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   const { addToCart, updateQuantity, cart } = useCart();
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [currentImageIndex, _] = useState(0);
 
   const hasMultipleImages = product.images && product.images.length > 1;
 
@@ -26,23 +26,23 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   );
 
   const isInCart = cart.items.some((item) => item.product.id === product.id);
-  const cartItem = cart.items.find((item) => item.product.id === product.id);
+  // const cartItem = cart.items.find((item) => item.product.id === product.id);
 
-  const handleNextImage = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (hasMultipleImages) {
-      setCurrentImageIndex((prev) => (prev + 1) % product.images.length);
-    }
-  };
+  // const handleNextImage = (e: React.MouseEvent) => {
+  //   e.stopPropagation();
+  //   if (hasMultipleImages) {
+  //     setCurrentImageIndex((prev) => (prev + 1) % product.images.length);
+  //   }
+  // };
 
-  const handlePrevImage = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (hasMultipleImages) {
-      setCurrentImageIndex((prev) =>
-        prev === 0 ? product.images.length - 1 : prev - 1
-      );
-    }
-  };
+  // const handlePrevImage = (e: React.MouseEvent) => {
+  //   e.stopPropagation();
+  //   if (hasMultipleImages) {
+  //     setCurrentImageIndex((prev) =>
+  //       prev === 0 ? product.images.length - 1 : prev - 1
+  //     );
+  //   }
+  // };
 
   if (hasMultipleImages) {
     return (

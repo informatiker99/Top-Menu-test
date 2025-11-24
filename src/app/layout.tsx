@@ -1,26 +1,21 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist_Mono } from "next/font/google";
 import "./globals.css";
 import GetQueryClient from "@/lib/get-query-client";
 import { CartProvider } from "@/contexts/CartContext";
 import { Suspense } from "react";
-import localFont from "next/font/local";
+// import localFont from "next/font/local";
 
-const vazirFont = localFont({
-  src: [
-    {
-      path: "../../public/fonts/Peyda-Medium.ttf",
-      weight: "400",
-      style: "normal",
-    },
-  ],
-  variable: "--font-vazir",
-});
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+// const vazirFont = localFont({
+//   src: [
+//     {
+//       path: "../../public/fonts/Peyda-Medium.ttf",
+//       weight: "400",
+//       style: "normal",
+//     },
+//   ],
+//   variable: "--font-vazir",
+// });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -39,9 +34,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fa" dir="rtl">
-      <body
-        className={`${vazirFont.variable} ${geistMono.variable} antialiased `}
-      >
+      <body className={`${geistMono.variable} antialiased `}>
         <Suspense
           fallback={
             <div className="text-xl w-full text-center ">درحال بارگذاری</div>
