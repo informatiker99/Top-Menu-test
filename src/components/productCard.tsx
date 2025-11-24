@@ -111,7 +111,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
     );
   }
 
-  // if there is no multiple images 
+  // if there is no multiple images
   return (
     <div className="bg-[#2d2529] grid grid-cols-3 w-full max-w-[468px] min-h-[210px] rounded-2xl relative shadow-xl p-3 ">
       {/* Image Section */}
@@ -126,11 +126,11 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         </div>
 
         {/* Add to Cart Button */}
-        <div className="grid grid-cols-3 items-center justify-end w-full -mt-3 z-10 rounded-2x gap-3">
+        <div className="w-full items-center rounded-2x gap-3 flex ">
           {isInCart && (
             <Button
               size="sm"
-              className="rounded-xl text-white "
+              className="rounded-xl text-white"
               variant="primary"
               onClick={() => updateQuantity(product.id, -1)}
             >
