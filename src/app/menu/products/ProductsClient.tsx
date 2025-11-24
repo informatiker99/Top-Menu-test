@@ -5,14 +5,12 @@ import { useQuery } from "@tanstack/react-query";
 import { getProducts } from "@/actions/products";
 import { ProductsResponse } from "@/types/products/api";
 import ProductCard from "@/components/productCard";
-import StickyCart from "@/components/StickyCart";
 
 interface ProductsClientProps {
   initialData: ProductsResponse;
 }
 
 const ProductsClient: React.FC<ProductsClientProps> = ({ initialData }) => {
-  // Use React Query for client-side caching and refetching
   const { data, isLoading, error } = useQuery<ProductsResponse>({
     queryKey: ["products"],
     queryFn: async () => {
@@ -54,7 +52,7 @@ const ProductsClient: React.FC<ProductsClientProps> = ({ initialData }) => {
       {data.products.map((product) => (
         <ProductCard key={product.id} product={product} />
       ))}
-      <StickyCart />
+      
     </div>
   );
 };

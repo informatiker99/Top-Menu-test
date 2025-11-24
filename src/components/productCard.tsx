@@ -47,7 +47,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   if (hasMultipleImages) {
     return (
       <div
-        className="relative w-full max-w-[478px] rounded-2xl bg-[#241b20] shadow-xl border overflow-hidden p-3 flex flex-col h-[406px] justify-end"
+        className="relative w-full max-w-[478px] rounded-2xl bg-[#241b20] shadow-xl border overflow-hidden p-3 flex flex-col min-h-[406px] justify-end"
         style={{
           backgroundImage: `url(${currentImage})`,
           backgroundSize: "contain",
@@ -61,34 +61,26 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 "
         ></div>
         {/* Badge */}
-        <div className="absolute top-5 right-0 backdrop-blur-md bg-white/10 border border-white   text-white rounded-l-lg border-r-0 text-xs font-bold whitespace-nowrap p-3">
+        <div className="absolute top-5 right-0 backdrop-blur-md bg-white/10 border border-white text-white rounded-l-lg border-r-0 text-xs font-bold whitespace-nowrap p-3">
           پیشنهاد مجموعه
         </div>
 
-        {/* Image Slider (Static Mock) */}
-        {/* <div className="relative w-full h-60 rounded-xl overflow-hidden">
-          <Image
-            src={currentImage}
-            alt="product image"
-            fill
-            className="object-contain w-full "
-          />
-        </div> */}
-
         {/* Titles */}
         <div className="mt-4">
-          <p className="text-white font-bold text-lg">{product.title}</p>
+          <p className="text-white font-bold text-lg line-clamp-2">
+            {product.title}
+          </p>
         </div>
 
         {/* Description */}
-        <div className="text-gray-300 text-sm mt-3 space-y-1">
-          <p className="truncate"> {product.description}</p>
+        <div className="text-gray-300 text-sm mt-3 space-y-1 overflow-hidden">
+          <p className="line-clamp-2">{product.description}</p>
         </div>
 
         {/* Footer */}
         <div className="mt-4 flex items-center justify-between pt-3">
           {/* Add Button */}
-          <div className="grid grid-cols-3 items-center  rounded-2x gap-3">
+          <div className="grid grid-cols-3 items-center rounded-2x gap-3">
             {isInCart && (
               <Button
                 size="sm"
@@ -119,16 +111,16 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
     );
   }
 
+  // if there is no multiple images 
   return (
-    <div className="bg-[#2d2529] grid grid-cols-3 max-w-[468px] h-[210px] rounded-2xl relative shadow-xl p-3   ">
+    <div className="bg-[#2d2529] grid grid-cols-3 w-full max-w-[468px] min-h-[210px] rounded-2xl relative shadow-xl p-3 ">
       {/* Image Section */}
       <div className="col-span-1 flex flex-col items-center justify-start p-1">
-        <div className="relative w-full  rounded-lg overflow-hidden">
+        <div className="relative w-full aspect-square rounded-lg overflow-hidden">
           <Image
             src={product.thumbnail}
             alt={product.title}
-            width={110}
-            height={110}
+            fill
             className="object-cover"
           />
         </div>

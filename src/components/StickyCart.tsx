@@ -12,7 +12,7 @@ const StickyCart: React.FC = () => {
   }
 
   return (
-    <div className="fixed bottom-0  z-50 bg-[#c23e78]  shadow-2xl rounded-lg  w-[500px] ">
+    <div className="fixed bottom-0  z-50 bg-[#c23e78]  shadow-2xl rounded-lg  max-w-[500px]  ">
       <div className="max-w-7xl mx-auto px-4 py-3">
         <div className="flex items-center justify-between gap-4">
           {/* Cart Summary */}
